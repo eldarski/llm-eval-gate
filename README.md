@@ -16,7 +16,8 @@ This is a real report for two **identical** versions of the example in this repo
 |---|---:|---:|---|
 | Pass rate | 97.3% | 94.7% | ok, within noise (noise alone does this 34% of the time) |
 
-And this is the report after one line was removed from the prompt:
+And this is the report after one line was removed from the prompt
+([see it live in the demo pull request](https://github.com/eldarski/llm-eval-gate/pull/1)):
 
 | Metric | Base | This branch | Result |
 |---|---:|---:|---|
