@@ -1,0 +1,61 @@
+# The example eval. It runs on every pull request to this repository, with a fake model.
+target:
+  provider: command
+  command: [node, example/fake-model.mjs]
+  prompt: example/prompt.txt
+  price: { input: 1, output: 5 }
+
+runs: 5
+concurrency: 8
+
+gate:
+  pass_rate: { min: 0.8, max_drop: 0.02 }
+  p95_latency_ms: { max_increase: 0.25 }
+  mean_cost_usd: { max_increase: 0.25 }
+
+cases:
+  - id: invoice-missing
+    vars: { ticket: "I did not get my invoice for March." }
+    checks: [{ type: exact, value: billing }]
+  - id: charged-twice
+    vars: { ticket: "You charged me twice this month." }
+    checks: [{ type: exact, value: billing }]
+  - id: refund-plain
+    vars: { ticket: "I want a refund for last month." }
+    checks: [{ type: exact, value: billing }]
+  - id: refund-after-crash
+    vars: { ticket: "The app crashed and lost my work. I want a refund." }
+    checks: [{ type: exact, value: billing }]
+  - id: refund-export-error
+    vars: { ticket: "Export shows an error every time. Please refund me." }
+    checks: [{ type: exact, value: billing }]
+  - id: refund-broken-sync
+    vars: { ticket: "Sync is broken since Monday, so I ask for a refund." }
+    checks: [{ type: exact, value: billing }]
+  - id: refund-broken-search
+    vars: { ticket: "Search is broken. Can I get a refund?" }
+    checks: [{ type: exact, value: billing }]
+  - id: crash-on-start
+    vars: { ticket: "The app crashes when I open it." }
+    checks: [{ type: exact, value: bug }]
+  - id: upload-error
+    vars: { ticket: "I get an error when I upload a photo." }
+    checks: [{ type: exact, value: bug }]
+  - id: broken-link
+    vars: { ticket: "The help link is broken." }
+    checks: [{ type: exact, value: bug }]
+  - id: password-reset
+    vars: { ticket: "I forgot my password." }
+    checks: [{ type: exact, value: account }]
+  - id: cannot-log-in
+    vars: { ticket: "I cannot log in on my new phone." }
+    checks: [{ type: exact, value: account }]
+  - id: change-email
+    vars: { ticket: "How do I change my email address?" }
+    checks: [{ type: exact, value: account }]
+  - id: opening-hours
+    vars: { ticket: "When is your office open?" }
+    checks: [{ type: exact, value: other }]
+  - id: praise
+    vars: { ticket: "I love the new design!" }
+    checks: [{ type: exact, value: other }]

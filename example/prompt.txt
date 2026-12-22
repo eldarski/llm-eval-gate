@@ -1,0 +1,5 @@
+Classify the support ticket into exactly one category: billing, bug, account or other.
+A request for a refund is always billing, also when the ticket mentions a bug.
+Answer with the category only, in lower case.
+
+Ticket: {{ticket}}

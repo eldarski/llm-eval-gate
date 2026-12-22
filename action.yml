@@ -1,0 +1,14 @@
+name: LLM eval gate
+description: Fails a pull request when an LLM eval gets worse by more than run-to-run noise.
+inputs:
+  config:
+    description: Path of the eval file.
+    default: eval-gate.yml
+  base-dir:
+    description: A checkout of the base branch. Without it, only absolute limits apply.
+  github-token:
+    description: A token with pull-requests write permission, for the report comment. Leave it empty for no comment.
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: dist/index.cjs

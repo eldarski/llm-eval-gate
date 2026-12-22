@@ -1,0 +1,29 @@
+{
+  "name": "llm-eval-gate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A GitHub Action that fails a pull request when an LLM eval gets worse by more than run-to-run noise.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/index.cjs --log-level=warning"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.12.1"
+}
